@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin | AAGD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin-style.css"></head>
+<body><div class="app">
+<nav class="side" aria-label="Admin"><div class="brand">AAGD<small>Admin panel</small></div>
+<a href="#/dashboard" data-v="dashboard">Dashboard</a>
+<a href="#/enrollments" data-v="enrollments">Enrollments <span class="count hidden" id="c-enr"></span></a>
+<a href="#/programs" data-v="programs">Programs</a>
+<a href="#/events" data-v="events">Events</a>
+<a href="#/mentors" data-v="mentors">Mentors</a>
+<a href="#/projects" data-v="projects">Projects</a>
+<a href="#/messages" data-v="messages">Messages <span class="count hidden" id="c-msg"></span></a>
+<a href="#/settings" data-v="settings">Settings</a>
+<div class="spacer"></div><div class="who" id="who"></div>
+<a href="/" target="_blank" rel="noopener">View website &nearr;</a>
+<a href="#" id="logout">Sign out</a></nav>
+<main id="view" aria-live="polite"></main></div>
+<dialog id="dlg"></dialog><div id="toasts" aria-live="polite"></div>
+<script src="/admin/admin.js"></script></body></html>

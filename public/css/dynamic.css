@@ -1,0 +1,44 @@
+/* AAGD dynamic features: enrollment pop-up, event seats/buttons, contact form, load errors */
+.enroll-btn{width:100%;margin-bottom:10px;border:0}
+.enroll-btn.small{width:auto;min-height:40px;margin:0;padding:0 16px}
+.enroll-btn.is-closed{background:var(--line)!important;color:var(--muted)!important;cursor:not-allowed;transform:none!important}
+.event-seats{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--accent)}
+.event-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+.event-actions .event-link{margin:0;font-weight:800;font-size:13px;color:var(--accent-dark)}
+.load-error{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.mentor-role{margin:0;color:var(--muted)}
+.mentor-bio{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.proj .pj .text-link{margin-top:10px}
+
+/* enrollment dialog */
+.enroll-dialog{width:min(94vw,640px);max-height:92vh;padding:0;border:0;border-radius:22px;background:var(--surface);color:var(--ink);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.enroll-dialog::backdrop{background:rgba(24,6,13,.62);backdrop-filter:blur(2px)}
+.enroll-form-wrap{padding:34px clamp(20px,4vw,36px) 30px}
+.enroll-dialog h2{font-size:clamp(1.6rem,3.4vw,2.1rem);margin:14px 0 6px;line-height:1.15}
+.enroll-sub{color:var(--muted);margin:0 0 22px}
+.enroll-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.enroll-close:hover{border-color:var(--acc);color:var(--acc)}
+.en-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.en-grid .en-full{grid-column:1/-1}
+.en-grid label span,.contact-form label span{display:block;font-size:13px;font-weight:800;margin-bottom:5px}
+.enroll-dialog input:not([type=checkbox]),.enroll-dialog select,.enroll-dialog textarea,.contact-form input,.contact-form textarea{width:100%;padding:11px 13px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}
+.enroll-dialog textarea,.contact-form textarea{resize:vertical;min-height:90px}
+.enroll-dialog input:focus,.enroll-dialog select:focus,.enroll-dialog textarea:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--glow)}
+.en-consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:14px;color:var(--muted)}
+.en-consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.enroll-msg,.form-msg{min-height:1.4em;margin:8px 0;font-weight:700;font-size:14px;color:#b3261e}
+.form-msg.ok{color:#1f7a4d}
+.enroll-submit{width:100%;margin-top:6px;border:0}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.enroll-done{text-align:center;padding:26px 6px 6px}
+.enroll-done h3{font-family:'Newsreader',Georgia,serif;font-size:1.7rem;margin-bottom:10px}
+.enroll-done p{color:var(--muted);margin-inline:auto}
+.enroll-ref{display:inline-block;margin:10px 0 22px!important;padding:8px 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)!important;font-weight:800;letter-spacing:.04em}
+/* contact form */
+.contact-form{margin:34px 0;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--surface);max-width:760px}
+.contact-form h3{margin-bottom:16px}
+.contact-form .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.contact-form .cf-full{grid-column:1/-1}
+@media(max-width:600px){.en-grid,.contact-form .cf-grid{grid-template-columns:1fr}.event-actions{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.enroll-dialog::backdrop{backdrop-filter:none}}

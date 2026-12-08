@@ -1,0 +1,105 @@
+/* AAGD admin: shared by the login page and the dashboard */
+:root{--bg:#faf6f7;--surf:#fff;--ink:#2a1a20;--mute:#6b5860;--line:#eadde2;--deep:#4a1228;--deep2:#7a2142;--acc:#952d4e;--gold:#b8893a;--ok:#1f7a4d;--warn:#a86a10;--err:#b3261e;--soft:#f4ecef;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#170d11;--surf:#22141a;--ink:#f3e8ec;--mute:#baa3ab;--line:#3b2630;--deep:#2e0b19;--deep2:#5a1a33;--acc:#e07a9b;--ok:#4cc98e;--warn:#e8a94a;--err:#ff8a80;--soft:#2b1a22;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hidden{display:none!important}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:hover{background:var(--deep2)}
+.btn.danger{color:var(--err)}
+.btn.sm{min-height:32px;padding:0 11px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+/* login */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--deep),#1b0610)}
+.login-card{width:min(100%,400px);background:var(--surf);border-radius:20px;padding:34px;box-shadow:0 30px 80px #0006}
+.login-card h1{font-size:1.9rem;margin-bottom:6px}
+.login-card p{color:var(--mute);margin:0 0 22px}
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:42px}
+.field textarea{min-height:90px;resize:vertical}
+.field small{display:block;color:var(--mute);margin-top:4px;font-size:12px}
+.msg{min-height:1.4em;font-weight:700;font-size:14px;margin:4px 0 12px}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+/* app shell */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--deep);color:#fbeaf0;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side .brand{font:700 1.3rem Newsreader,serif;padding:0 10px 16px;color:#fff}
+.side .brand small{display:block;font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;color:#fbeaf0;text-decoration:none;font-weight:600;font-size:14px}
+.side a:hover{background:#ffffff1a}
+.side a[aria-current=page]{background:#fff;color:var(--deep)}
+.side .count{background:var(--gold);color:#2a1a20;border-radius:999px;font-size:11px;font-weight:800;padding:1px 8px}
+.side .spacer{flex:1}
+.side .who{font-size:13px;padding:8px 12px;opacity:.85}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:2rem}.top p{margin:4px 0 0;color:var(--mute)}
+/* cards & tables */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font:600 2rem Newsreader,serif;line-height:1.1}
+.stat span{color:var(--mute);font-size:13px;font-weight:600}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px}
+.panel h2{font-size:1.3rem;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--mute)}
+.actions{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:var(--soft);color:var(--mute);white-space:nowrap}
+.badge.ongoing,.badge.confirmed,.badge.yes{background:#1f7a4d22;color:var(--ok)}
+.badge.upcoming,.badge.pending,.badge.new{background:#b8893a2a;color:var(--warn)}
+.badge.past,.badge.cancelled,.badge.no{background:#b3261e1f;color:var(--err)}
+.badge.waitlisted{background:#6b4bb822;color:#6b4bb8}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.barrow{display:grid;grid-template-columns:1fr 40px;gap:10px;align-items:center;margin-bottom:12px;font-size:14px}
+.barrow div:first-child{min-width:0}.barrow .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.spark{display:flex;align-items:flex-end;gap:5px;height:90px}
+.spark span{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px;opacity:.85}
+.sparklab{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters select,.filters input{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surf);min-height:38px}
+.statussel{padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surf);font-weight:700;font-size:13px}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(94vw,720px);max-height:92vh;background:var(--surf);color:var(--ink);box-shadow:0 30px 90px #0007}
+dialog::backdrop{background:#10050a99}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surf);z-index:1}
+.dlg-head h2{font-size:1.4rem}
+.dlg-body{padding:22px 24px;overflow:auto;max-height:calc(92vh - 140px)}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:10px;margin:6px 0 16px;font-weight:700}
+.check input{width:18px;height:18px}
+.imgrow{display:flex;gap:8px;align-items:center}
+.imgrow input[type=text]{flex:1}
+.thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:var(--soft)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;margin:0 0 16px}
+.kv dt{color:var(--mute);font-weight:700;font-size:13px}.kv dd{margin:0;overflow-wrap:anywhere}
+.msgcard{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--surf)}
+.msgcard.new{border-left:4px solid var(--gold)}
+.msgcard header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.msgcard p{white-space:pre-wrap;margin:8px 0 12px}
+#toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:100}
+.toast{background:var(--deep);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px #0005}
+.toast.err{background:var(--err)}
+.menu-btn{display:none}
+@media(max-width:900px){
+.app{grid-template-columns:1fr}
+.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+.side .brand{padding:0 8px;flex:1 0 100%}.side .spacer{display:none}
+.cols{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}
+}
