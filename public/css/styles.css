@@ -102,22 +102,22 @@ small,.pill{letter-spacing:.03em}
 .header-cta{min-height:40px;padding:0 15px}
 @media (max-width:1280px){
   #menu-toggle{display:grid}
-  .nav{display:none;position:absolute;left:0;right:0;top:100%;margin-left:0;padding:15px 24px 22px;flex-direction:column;align-items:stretch;gap:0;white-space:normal;max-height:calc(100vh - 86px);overflow:auto;background:var(--surf);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 15px 25px color-mix(in srgb,var(--deep) 16%,transparent)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;margin-left:0;padding:15px max(24px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));flex-direction:column;align-items:stretch;gap:0;white-space:normal;max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--surf);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 15px 25px color-mix(in srgb,var(--deep) 16%,transparent)}
   .nav.open,.nav.o{display:flex}
-  .nav a{padding:10px 4px}
+  .nav a{padding:12px 4px}
   .nav a[aria-current]::after{bottom:5px;right:auto;width:28px}
-  .nav-group{width:100%}
-  .nav-trigger{width:100%;padding:10px 4px;justify-content:space-between;text-align:left}
+  /* dropdown item: label on the left, chevron on the SAME row at the right, submenu underneath */
+  .nav .nav-group{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%}
+  .nav .nav-group>a{grid-column:1;grid-row:1;display:block;min-width:0}
+  .nav .nav-group>.nav-trigger{grid-column:2;grid-row:1;width:44px;height:44px;margin:0;padding:0;justify-content:center;flex:none}
+  .nav .nav-group>.nav-dropdown{grid-column:1/-1;grid-row:2}
   .nav-dropdown{position:static;min-width:0;padding:0 0 4px 15px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none;background:transparent}
-  .nav-dropdown a{padding:9px 12px}
+  .nav-dropdown a{padding:10px 12px}
 }
 @media (max-width:760px){
   .header-inner{min-height:72px}
-  .header-cta{display:none}
-  .nav-group{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
-  .nav-group>.nav-trigger{width:auto;margin-left:0;flex:none;padding:10px 8px}
-  .nav-group>a{min-width:0;flex-shrink:1}
-  .nav-dropdown{flex-basis:100%}
+  .header-actions .header-cta{display:none}   /* .button is declared later in this file, so the selector must be more specific */
+  .nav{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px)}
 }
 @media (max-width:600px){.nav-dropdown{padding-bottom:8px}}
 @media (max-width:520px){
@@ -518,3 +518,25 @@ a.event-card:hover{border-color:var(--acc)}
 .program-card.mini strong{font-size:16px}
 .program-card.is-current{border-color:var(--acc)}
 .program-card.is-current .card-bottom{color:var(--acc)}
+
+/* ===== 12 · MOBILE HARDENING (iPhone 16 and similar, 320-430px) ===================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg,iframe{max-width:100%}
+img{height:auto}
+/* grid/flex children may shrink below their content width, otherwise long words/cards push the page wider */
+.hero-grid>*,.two>*,.cont>*,.cols3>*,.program-layout>*,.footer-grid>*,.footer-links>*,.case-intro>*,.pj>*,.join-box>*,.about-grid>*,.program-grid>*,.event-grid>*,.mentor-grid>*{min-width:0}
+h1,h2,h3,h4,p,li,dt,dd,small,.pill,.eyebrow,.program-title,.program-sub{overflow-wrap:break-word}
+.button,.btn{max-width:100%;white-space:normal;text-align:center}
+@media (max-width:760px){
+  .container,.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .program-facts .button,.hero-actions .btn,.hero-actions .button{width:100%}
+  .footer-grid{gap:30px}
+}
+@media (max-width:480px){
+  .mentor-grid{grid-template-columns:1fr}
+  .section-heading h2,.section h2{font-size:clamp(26px,8.2vw,34px);line-height:1.12}
+  .hero h1{font-size:clamp(30px,9.4vw,40px);line-height:1.08}
+  .tabs{width:100%}.tabs .tab{flex:1;padding-left:10px;padding-right:10px}
+  .event-filters{gap:8px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+}

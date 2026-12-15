@@ -109,22 +109,37 @@ CREATE TABLE IF NOT EXISTS messages(
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '');
 `);
 
+/* upgrade older databases: new program detail columns */
+{
+  const have = db.prepare('PRAGMA table_info(programs)').all().map(c => c.name);
+  const add = (n, def) => { if (!have.includes(n)) db.exec(`ALTER TABLE programs ADD COLUMN ${n} ${def}`); };
+  add('quote', "TEXT NOT NULL DEFAULT ''");
+  ['objectives', 'skills', 'handson', 'cases'].forEach(n => add(n, "TEXT NOT NULL DEFAULT '[]'"));
+  ['method', 'batch_note', 'certificate_note'].forEach(n => add(n, "TEXT NOT NULL DEFAULT ''"));
+  ['flyers', 'materials'].forEach(n => add(n, "TEXT NOT NULL DEFAULT '[]'"));
+}
+
 const slugify = t => String(t).toLowerCase().replace(/™/g, '').replace(/&/g, 'and')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 /* ---- first-run seed: the content that used to be hard-coded in script.js ---- */
 if (db.prepare('SELECT COUNT(*) c FROM programs').get().c === 0) {
   const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'data-seed', 'seed.json'), 'utf8'));
-  const insP = db.prepare(`INSERT INTO programs(slug,kind,title,subtitle,overview,heading,items,modules,sort_order)
-    VALUES(@slug,@kind,@title,@subtitle,@overview,@heading,@items,@modules,@sort_order)`);
+  const { CLINICAL } = require('./data-seed/programs');
+  const insP = db.prepare(`INSERT INTO programs(slug,kind,title,subtitle,overview,heading,quote,items,modules,objectives,skills,handson,cases,method,
+      duration,mode,schedule,certificate,certificate_note,capacity,batch_note,sort_order)
+    VALUES(@slug,@kind,@title,@subtitle,@overview,@heading,@quote,@items,@modules,@objectives,@skills,@handson,@cases,@method,
+      @duration,@mode,@schedule,@certificate,@certificate_note,@capacity,@batch_note,@sort_order)`);
+  const J = v => JSON.stringify(v || []);
+  const row = o => ({ heading: '', quote: '', modules: '[]', method: '', duration: '', mode: '', schedule: '', certificate: '', certificate_note: '', capacity: 0, batch_note: '', ...o,
+    items: J(o.items), objectives: J(o.objectives), skills: J(o.skills), handson: J(o.handson), cases: J(o.cases) });
   const insM = db.prepare('INSERT INTO mentors(name,sort_order) VALUES(?,?)');
   const insE = db.prepare(`INSERT INTO events(title,type,start,end,time,place,description,capacity,enrollment_open)
     VALUES(?,?,?,?,?,?,?,?,?)`);
   db.transaction(() => {
-    seed.programs.forEach((p, i) => insP.run({ slug: slugify(p.title), kind: 'clinical', title: p.title, subtitle: p.subtitle,
-      overview: p.overview, heading: p.heading || '', items: JSON.stringify(p.items || []), modules: '[]', sort_order: i + 1 }));
-    seed.practicePrograms.forEach((p, i) => insP.run({ slug: slugify(p.title), kind: 'practice', title: p.title, subtitle: p.subtitle,
-      overview: p.overview, heading: '', items: '[]', modules: JSON.stringify(p.modules || []), sort_order: i + 1 }));
+    CLINICAL.forEach(p => insP.run(row(p)));
+    seed.practicePrograms.forEach((p, i) => insP.run(row({ slug: slugify(p.title), kind: 'practice', title: p.title, subtitle: p.subtitle,
+      overview: p.overview, modules: JSON.stringify(p.modules || []), sort_order: i + 1 })));
     seed.mentors.forEach((n, i) => insM.run(n, i + 1));
     insE.run('[Sample] Past class', 'Class', '2026-08-08', '2026-08-09', '[Time]', '[Venue]', '[Short description of the event.]', 0, 0);
     insE.run('[Sample] Ongoing project', 'Project', '2026-10-01', '2027-02-28', '[Time]', '[Venue]', '[Short description of the project or initiative.]', 0, 0);

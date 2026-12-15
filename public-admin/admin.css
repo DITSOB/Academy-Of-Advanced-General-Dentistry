@@ -103,3 +103,17 @@ dialog::backdrop{background:#10050a99}
 .side .brand{padding:0 8px;flex:1 0 100%}.side .spacer{display:none}
 .cols{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}
 }
+
+/* repeatable editors (modules, images, downloads) */
+.rep-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.rep-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.rep-btns{display:flex;gap:6px}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.rep-grid .full{grid-column:1/-1}
+.rep-grid .field{margin-bottom:12px}
+.rep-empty{color:var(--mute);margin:0 0 10px}
+.rep .imgrow{flex-wrap:wrap}.rep .imgrow input[type=text]{min-width:140px}
+dialog{max-height:92vh;max-height:92dvh}
+.dlg-body{max-height:calc(92vh - 140px);max-height:calc(92dvh - 140px)}
+@media(max-width:900px){.rep-grid{grid-template-columns:1fr}}
+@media(max-width:480px){dialog{width:calc(100vw - 16px)}.dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}}

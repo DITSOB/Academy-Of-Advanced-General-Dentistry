@@ -77,7 +77,7 @@ function openEnroll(o){
 async function boot(){
   const has=id=>!!document.getElementById(id);
   try{
-    if(has("program-grid")||has("program-detail")){const all=await API("/programs");programs=all.filter(p=>p.kind==="clinical");practicePrograms=all.filter(p=>p.kind==="practice")}
+    if(has("program-grid")||has("program-detail")||has("home-event-list")){const all=await API("/programs");programs=all.filter(p=>p.kind==="clinical");practicePrograms=all.filter(p=>p.kind==="practice")}
     if(has("event-list")||has("home-event-list"))events=await API("/events");
     if(has("mentor-grid"))mentors=await API("/mentors");
     if(has("project-list"))projects=await API("/projects");
@@ -140,39 +140,55 @@ if(detail){
     const banner=mk("div","program-banner"),bi=document.createElement("img");
     bi.src=imgFor(p,1100,460);bi.alt=p.title;bi.onerror=()=>bi.remove();banner.append(bi);
     /* about */
-    const about=block("About this course");about.append(mk("p","program-overview",p.overview));
+    const about=block("About this course");about.append(mk("p","program-overview",p.overview));if(p.quote)about.append(mk("p","program-quote","\u201C"+p.quote+"\u201D"));
     /* curriculum (accordion) */
     const cur=block("Curriculum");
-    (clinical?p.items:p.modules.map(m=>[m,""])).forEach((r,n)=>{
+    (p.items&&p.items.length?p.items:(clinical?[]:p.modules.map(m=>[m,""]))).forEach((r,n)=>{
       const det=document.createElement("details"),sm=document.createElement("summary"),body=mk("div","mod-body");
       if(n===0)det.open=true;
       sm.append(mk("span","mod-no","Module "+(n+1)),mk("span","mod-name",r[0]));
       if(r[1])body.append(mk("p",null,r[1].charAt(0).toUpperCase()+r[1].slice(1)));
-      body.append(mk("p","mod-meta","Hours: [00]  ·  Format: [Lecture / Hands-on]  ·  Assessment: [Method]"),mk("p","mod-meta","Topics: [Add the topic list for this module]"));
+      if(r[2])body.append(mk("p","mod-meta",r[2]));if(r[3])body.append(mk("p","mod-meta","Topics: "+r[3]));
       det.append(sm,body);cur.append(det)});
-    /* flyers & images */
-    const fly=block("Flyers & images"),fg=mk("div","flyer-grid");
-    (p.flyers&&p.flyers.length?p.flyers:[0,0,0]).forEach((f,n)=>{
-      const t=mk("figure","flyer");
-      if(f){const i=document.createElement("img");i.src=f;i.alt=p.title+" flyer "+(n+1);t.append(i)}
-      else{t.classList.add("is-empty");t.innerHTML='<i data-lucide="image"></i><span>Flyer / poster image</span><small>Add your image here</small>'}
-      fg.append(t)});
-    fly.append(fg);
-    /* downloads */
-    const mat=block("Downloads & materials"),ml=mk("ul","material-list");
-    (p.materials||[["Course flyer","PDF"],["Curriculum brochure","PDF"],["Application form","PDF"],["Class schedule","PDF"]]).forEach(([t,ty,h])=>{
-      const li=mk("li"),a=link("",h||"#",'<i data-lucide="file-text"></i><span class="mat-title"></span><span class="mat-type"></span><i data-lucide="download"></i>');
-      a.querySelector(".mat-title").textContent=t;a.querySelector(".mat-type").textContent=ty;li.append(a);ml.append(li)});
-    mat.append(ml);
-    main.append(banner,about,cur,fly,mat);
+    /* flyers & images (managed in Admin > Programs) */
+    let fly=null;
+    if(p.flyers&&p.flyers.length){
+      fly=block("Flyers & images");const fg=mk("div","flyer-grid");
+      p.flyers.forEach((f,n)=>{const t=mk("figure","flyer"),i=document.createElement("img");i.src=f;i.alt=p.title+" flyer "+(n+1);i.loading="lazy";i.onerror=()=>t.remove();t.append(i);fg.append(t)});
+      fly.append(fg);
+    }
+    /* downloads & materials (managed in Admin > Programs) */
+    let mat=null;
+    if(p.materials&&p.materials.length){
+      mat=block("Downloads & materials");const ml=mk("ul","material-list");
+      p.materials.forEach(([t,ty,h])=>{
+        const li=mk("li"),a=link("",h||"#",'<i data-lucide="file-text"></i><span class="mat-title"></span><span class="mat-type"></span><i data-lucide="download"></i>');
+        a.querySelector(".mat-title").textContent=t;a.querySelector(".mat-type").textContent=ty;
+        a.target="_blank";a.rel="noopener noreferrer";if(/^uploads\//.test(h||""))a.setAttribute("download","");
+        li.append(a);ml.append(li)});
+      mat.append(ml);
+    }
+    /* program details: objectives, skills, hands-on, case work, method, batch and certificate */
+    const list=(h,arr,render)=>{if(!arr||!arr.length)return null;const s=block(h),ul=mk("ul","program-list");arr.forEach(x=>ul.append(render(x)));s.append(ul);return s};
+    const li=t=>mk("li",null,t);
+    const objB=list("Learning objectives",p.objectives,li),skB=list("Skills after training",p.skills,li);
+    const hoB=list("Hands-on skills",p.handson,r=>{const e=mk("li");e.append(mk("span",null,r[0]));if(r[1])e.append(mk("span","ho-tag",r[1]));return e});
+    const caB=list("Case work you will be able to do",p.cases,r=>{const e=mk("li");e.append(mk("strong",null,r[0]));if(r[1])e.append(document.createTextNode(" \u2014 "+r[1]));return e});
+    if(p.method){const mp=mk("p","program-method");mp.append(mk("strong",null,"Training method. "),p.method);cur.append(mp)}
+    let bcB=null;
+    if(p.capacity>0||p.batch_note||p.certificate_note||(p.details&&p.details.certificate)){
+      bcB=block("Batch and certification");
+      if(p.capacity>0||p.batch_note){const bp=mk("p");if(p.capacity>0)bp.append(mk("strong",null,"Up to "+p.capacity+" trainees per batch. "));if(p.batch_note)bp.append(p.batch_note);bcB.append(bp)}
+      if(p.details&&p.details.certificate){const cp=mk("p");cp.append(mk("strong",null,"Certificate: "),p.details.certificate);bcB.append(cp)}
+      if(p.certificate_note)bcB.append(mk("p","program-method",p.certificate_note));
+    }
+    main.append(...[banner,about,objB,skB,caB,hoB,cur,bcB,fly,mat].filter(Boolean));
     /* sidebar: course details */
     const facts=mk("div","program-facts"),dl=mk("dl");
     facts.append(mk("h3",null,"Course details"));
     [["Duration","duration"],["Mode","mode"],["Schedule","schedule"],["Fee","fee"],["Eligibility","eligibility"],["Certificate","certificate"],["Next intake","intake"],["Seats","seats"]]
       .forEach(([l,key])=>dl.append(mk("dt",null,l),mk("dd",null,d[key])));
-    const ext=link("text-link","https://aagd.colornpixel.com/?p="+(clinical?"clinical":"practice")+"-skills-training",'View on AAGD website<i data-lucide="arrow-up-right"></i>');
-    ext.target="_blank";ext.rel="noopener noreferrer";
-    facts.append(dl,enrollButton({kind:"program",ref:p.slug,title:p.title,open:p.enrollOpen,full:p.full}),link("button button-outline","index.html#join",'Apply / Join AAGD<i data-lucide="arrow-up-right"></i>'),link("button button-outline","contact.html",'Enquire about this course<i data-lucide="mail"></i>'),ext);
+    facts.append(dl,enrollButton({kind:"program",ref:p.slug,title:p.title,open:p.enrollOpen,full:p.full}),link("button button-outline","contact.html",'Enquire about this course<i data-lucide="mail"></i>'));
     side.append(facts);
     const layout=mk("div","program-layout");layout.append(main,side);
     /* all programs of the same kind: one scrollable row with arrow buttons */
@@ -222,28 +238,30 @@ if(evList||homeEv){
   const LABEL={upcoming:"Upcoming",ongoing:"Ongoing",past:"Past"};
   const items=events.map((e,i)=>{
     const s=day(e.start),en=day(e.end||e.start);
-    return {...e,i,s,en,status:e.status||(s>today?"upcoming":en<today?"past":"ongoing"),key:e.added?day(e.added).getTime():0};
+    return {...e,i,s,en,kind:"event",status:e.status||(s>today?"upcoming":en<today?"past":"ongoing"),key:e.added?day(e.added).getTime():0};
   }).sort((a,b)=>b.key-a.key||b.i-a.i);
   const f={status:"all",type:"all"};
   const ok=(e,st,ty)=>(st==="all"||e.status===st)&&(ty==="all"||e.type===ty);
   const card=e=>{
     const el=document.createElement("article");
-    el.className="event-card reveal";
-    el.innerHTML='<div class="event-media"><i data-lucide="calendar-days"></i><span class="event-badge"></span></div><div class="event-body"><span class="event-type"></span><h3></h3><p class="event-line"><i data-lucide="calendar"></i><span class="when"></span></p><p class="event-line meta"><i data-lucide="map-pin"></i><span></span></p><p class="event-desc"></p></div>';
+    el.className="event-card reveal "+(e.kind==="program"?"is-program":"is-event");
+    el.innerHTML='<div class="event-media"><i data-lucide="calendar-days"></i><span class="event-badge"></span><span class="event-kind"></span></div><div class="event-body"><span class="event-type"></span><h3></h3><p class="event-line"><i data-lucide="calendar"></i><span class="when"></span></p><p class="event-line meta"><i data-lucide="map-pin"></i><span></span></p><p class="event-desc"></p></div>';
     const media=el.querySelector(".event-media"),badge=el.querySelector(".event-badge");
     if(e.image){const im=document.createElement("img");im.src=e.image;im.alt="";im.onerror=()=>im.remove();media.prepend(im)}
-    badge.textContent=LABEL[e.status];badge.classList.add("status-"+e.status);
-    el.querySelector(".event-type").textContent=e.type==="Class"?"Class":"Project / initiative";
+    badge.textContent=e.open?"Open enrollment":LABEL[e.status];badge.classList.add("status-"+e.status);
+    el.querySelector(".event-kind").textContent=e.kind==="program"?"Program":"Event";
+    if(e.kind==="program")el.querySelector(".event-media i").setAttribute("data-lucide","graduation-cap");
+    el.querySelector(".event-type").textContent=e.kind==="program"?e.type:(e.type==="Class"?"Class":"Project / initiative");
     el.querySelector("h3").textContent=e.title;
-    el.querySelector(".when").textContent=e.start===(e.end||e.start)?fmt.format(e.s):fmt.format(e.s)+" – "+fmt.format(e.en);
+    el.querySelector(".when").textContent=e.when||(e.start===(e.end||e.start)?fmt.format(e.s):fmt.format(e.s)+" – "+fmt.format(e.en));
     const meta=[e.time,e.place].filter(Boolean).join(" · "),ml=el.querySelector(".meta");
     if(meta)ml.querySelector("span").textContent=meta;else ml.remove();
     const d=el.querySelector(".event-desc");if(e.description)d.textContent=e.description;else d.remove();
     const eb=el.querySelector(".event-body");
-    if(e.capacity>0&&e.status!=="past"){const sp=document.createElement("p");sp.className="event-seats";sp.textContent=e.full?"Class full · waitlist open":e.seatsLeft+" of "+e.capacity+" seats left";eb.append(sp)}
+    if(e.capacity>0&&e.status!=="past"){const sp=document.createElement("p");sp.className="event-seats";sp.textContent=e.full?(e.kind==="program"?"Batch full":"Class full")+" · waitlist open":e.seatsLeft+" of "+e.capacity+" seats left";eb.append(sp)}
     const act=document.createElement("div");act.className="event-actions";
-    if(e.enrollOpen)act.append(enrollButton({kind:"event",ref:String(e.id),title:e.title,open:true,full:e.full,small:true}));
-    if(e.link){const l=document.createElement("a");l.className="event-link";l.href=e.link;l.textContent="View details →";act.append(l)}
+    if(e.enrollOpen)act.append(enrollButton({kind:e.kind,ref:e.kind==="program"?e.slug:String(e.id),title:e.title,open:true,full:e.full,small:true}));
+    if(e.link){const l=document.createElement("a");l.className="event-link";l.href=e.link;l.textContent=e.kind==="program"?"View program →":"View details →";act.append(l)}
     if(act.children.length)eb.append(act);
     return el;
   };
@@ -262,19 +280,34 @@ if(evList||homeEv){
   document.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{f.type=b.dataset.type;render()}));
   render();
   }
-  /* Landing page: upcoming + ongoing only, newest-added first */
+  /* Landing page "What's happening": programs and events together (upcoming + ongoing). Ongoing first, then soonest start;
+     programs with rolling enrollment (no dates) come last. */
   if(homeEv){
-    const hs={status:"all"},LIMIT=6,pool=items.filter(e=>e.status!=="past");
+    const hs={status:"all",kind:"all"},LIMIT=6;
+    const progItems=[...programs,...practicePrograms]
+      .filter(p=>p.status!=="past"&&(p.status!=="open"||p.enrollOpen))
+      .map((p,n)=>({kind:"program",id:p.id,slug:p.slug,title:p.title,type:p.kind==="clinical"?"Clinical skills program":"Practice skills program",
+        open:p.status==="open",status:p.status==="open"?"ongoing":p.status,s:p.start?day(p.start):null,en:p.end||p.start?day(p.end||p.start):null,i:1000+n,key:0,
+        description:p.subtitle,image:p.image,when:p.details.intake||"Open enrollment",
+        meta:[p.details.duration,p.details.mode].filter(Boolean).join(" · "),capacity:p.capacity,full:p.full,seatsLeft:p.seatsLeft,enrollOpen:p.enrollOpen,
+        link:"program.html?p="+encodeURIComponent(p.slug)}));
+    const rank=e=>e.status==="ongoing"?0:1,when=e=>e.s?e.s.getTime():Infinity;
+    const pool=items.filter(e=>e.status!=="past").concat(progItems).sort((a,b)=>rank(a)-rank(b)||when(a)-when(b)||a.i-b.i);
+    const okH=(e,st,kd)=>(st==="all"||e.status===st)&&(kd==="all"||e.kind===kd);
     const hr=()=>{
-      const shown=pool.filter(e=>hs.status==="all"||e.status===hs.status).slice(0,LIMIT);
+      const shown=pool.filter(e=>okH(e,hs.status,hs.kind)).slice(0,LIMIT);
       homeEv.replaceChildren(...shown.map(card));
       $("home-event-empty").hidden=shown.length>0;
       document.querySelectorAll("[data-hstatus]").forEach(b=>{
         b.setAttribute("aria-pressed",String(b.dataset.hstatus===hs.status));
-        b.querySelector(".count").textContent="("+pool.filter(e=>b.dataset.hstatus==="all"||e.status===b.dataset.hstatus).length+")"});
+        b.querySelector(".count").textContent="("+pool.filter(e=>okH(e,b.dataset.hstatus,hs.kind)).length+")"});
+      document.querySelectorAll("[data-hkind]").forEach(b=>{
+        b.setAttribute("aria-pressed",String(b.dataset.hkind===hs.kind));
+        const c=b.querySelector(".count");if(c)c.textContent="("+pool.filter(e=>okH(e,hs.status,b.dataset.hkind)).length+")"});
       icons();refreshReveal();
     };
     document.querySelectorAll("[data-hstatus]").forEach(b=>b.addEventListener("click",()=>{hs.status=b.dataset.hstatus;hr()}));
+    document.querySelectorAll("[data-hkind]").forEach(b=>b.addEventListener("click",()=>{hs.kind=b.dataset.hkind;hr()}));
     hr();
   }
 }

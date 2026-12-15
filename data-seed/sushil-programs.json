@@ -1,0 +1,975 @@
+[
+ {
+  "id": "ionic",
+  "h": 188,
+  "fl": 1,
+  "tag": "Foundation · Flagship",
+  "name": "Ionic Oral Care",
+  "sub": "Biofilm Control & Enamel Protection",
+  "dur": "1 day",
+  "meta": [
+   "1 day · 2 modules",
+   "Foundation for all clinicians",
+   "Assessment and hands-on"
+  ],
+  "quote": "Understand the oral ecosystem. Maintain microbial harmony. Protect enamel.",
+  "intro": "A one-day foundation programme every general dentist should attend. It teaches a measurable, assessment-guided approach to oral biofilm control, built on the Oral Ionic Ecosystem and the Clean, Rinse, Protect (CRP) framework for professional and home care.",
+  "obj": [
+   "Explain how saliva, microbial balance, biofilm and enamel work together in the oral ionic ecosystem",
+   "Measure salivary pH and flow and interpret the result for the patient in front of you",
+   "Record biofilm, bleeding on probing and pocket depth, and judge caries, erosion and wear risk",
+   "Carry out the professional Clean, Rinse, Protect (CRP) protocol and teach the personal CRP routine for home",
+   "Write a personal home-care prescription and set the recall plan"
+  ],
+  "sk": [
+   "Assess the oral ionic ecosystem",
+   "Measure and interpret salivary pH and flow",
+   "Perform a basic Oral Fitness assessment",
+   "Apply the professional CRP protocol",
+   "Teach an individualised home-care routine",
+   "Establish a preventive recall plan"
+  ],
+  "cases": [
+   [
+    "Saliva pH and flow record",
+    "Chairside test results read and explained to the patient."
+   ],
+   [
+    "Phase contrast biofilm view",
+    "Live microscope image of plaque used for patient education."
+   ],
+   [
+    "Oral Fitness Assessment chart",
+    "Biofilm, BOP, pocket depth and risk on one page."
+   ],
+   [
+    "Home-care prescription",
+    "Ionic toothbrush, toothpaste and rinse chosen by risk, with a recall date."
+   ]
+  ],
+  "ho": [
+   [
+    "Saliva pH and flow testing",
+    "Module 1"
+   ],
+   [
+    "Phase contrast microscope observation",
+    "Module 1"
+   ],
+   [
+    "Biofilm, BOP and pocket depth charting",
+    "Module 1"
+   ],
+   [
+    "Professional CRP on a training partner",
+    "Module 2"
+   ],
+   [
+    "Personal CRP coaching and home-care prescription writing",
+    "Module 2"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Module 1 · Understand & Assess",
+    "d": "Morning",
+    "t": "The Oral Ionic Ecosystem",
+    "f": "Saliva · Microbial harmony · Biofilm · Enamel",
+    "p": [
+     "Saliva pH and flow measurement",
+     "Phase contrast microscope observation",
+     "Biofilm, BOP and pocket depth recording",
+     "Tooth wear, erosion and caries risk",
+     "Complete an Oral Fitness Assessment"
+    ]
+   },
+   {
+    "k": "Module 2 · Apply & Manage",
+    "d": "Afternoon",
+    "t": "Ionic Oral Care: CRP Therapy",
+    "f": "Professional care · Home care · Maintenance",
+    "p": [
+     "Clean: remove biofilm thoroughly with the ionic toothbrush and soft bristles, with no toothpaste at first",
+     "Rinse: rinse with water until the tooth surface is plaque free (in the clinic: after scaling, with H2O2 where indicated)",
+     "Protect: fluoride toothpaste applied over the clean tooth surfaces and gum margins, then spit and do not rinse (in the clinic: fluoride gel or varnish, or iontophoresis)",
+     "Professional CRP in the clinic and Personal CRP at home",
+     "Personalised home-care prescription",
+     "Recall and monitoring plan"
+    ]
+   }
+  ],
+  "me": "Assess, identify, treat (CRP), prescribe, monitor. Case-based planning with practical saliva, microscopy and CRP sessions.",
+  "batch": 16,
+  "bn": "Foundation course with shared lecture time and paired practice.",
+  "ev": "Participants practising CRP in pairs at the Ionic Oral Care workshop.",
+  "ce": "AAGD Certified Ionic Oral Care Practitioner",
+  "cn": "Foundation-level certificate. CRP supports, and does not replace, periodontal diagnosis and treatment."
+ },
+ {
+  "id": "digiplan",
+  "h": 214,
+  "tag": "Clinical Skill Training",
+  "name": "DigiPlan",
+  "sub": "Digital Documentation & Case Planning",
+  "dur": "18 hours",
+  "meta": [
+   "3 levels × 6 hours",
+   "18 hours total",
+   "Final integrated case exercise"
+  ],
+  "quote": "From digital data to clinical decisions.",
+  "intro": "A three-level practical programme that teaches the general dentist to turn digital data into clinical decisions: acquiring, interpreting, integrating and documenting photographs, scans, occlusal records, radiographs and CBCT.",
+  "obj": [
+   "Capture standardised clinical photographs and intraoral scans",
+   "Record and read digital occlusal data",
+   "Use Digital Smile Design to plan and show a smile outcome",
+   "Read common OPG findings and move through CBCT data for planning",
+   "Build a complete digital case file and present options to the patient"
+  ],
+  "sk": [
+   "Capture standardised photographs and intraoral scans",
+   "Evaluate digital occlusal records",
+   "Apply basic Digital Smile Design principles",
+   "Interpret common OPG findings and navigate CBCT",
+   "Compile a comprehensive digital patient record",
+   "Present treatment options with digital visualisation"
+  ],
+  "cases": [
+   [
+    "Standardised photo series",
+    "The full set of clinical photographs for one patient."
+   ],
+   [
+    "Intraoral scan and occlusal record",
+    "A clean scan with the bite recorded digitally."
+   ],
+   [
+    "Digital Smile Design simulation",
+    "Before and after visual used for patient consent."
+   ],
+   [
+    "Integrated case file",
+    "Photos, scans, OPG and CBCT notes in one eDental Cloud record."
+   ]
+  ],
+  "ho": [
+   [
+    "Digital dental photography",
+    "Level 1"
+   ],
+   [
+    "Intraoral scanning workflow",
+    "Level 1"
+   ],
+   [
+    "Digital occlusal recording",
+    "Level 2"
+   ],
+   [
+    "Digital Smile Design exercise",
+    "Level 2"
+   ],
+   [
+    "OPG and CBCT reading practice",
+    "Level 2"
+   ],
+   [
+    "Case planning and documentation in eDental Cloud",
+    "Level 3"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Level 1 · Foundation",
+    "d": "6 hours",
+    "t": "Digital Basics & Clinical Data Acquisition",
+    "f": "Acquire the data",
+    "p": [
+     "Introduction to digital dentistry",
+     "Digital dental photography",
+     "Intraoral scanning workflow",
+     "Digital clinical records",
+     "eDental Cloud introduction"
+    ]
+   },
+   {
+    "k": "Level 2 · Core",
+    "d": "6 hours",
+    "t": "Digital Assessment & Clinical Application",
+    "f": "Interpret the data",
+    "p": [
+     "Digital occlusal recording",
+     "Digital Smile Design",
+     "OPG interpretation",
+     "CBCT data utilisation",
+     "Digital clinical assessment"
+    ]
+   },
+   {
+    "k": "Level 3 · Advanced",
+    "d": "6 hours",
+    "t": "Digital Case Planning & Documentation",
+    "f": "Integrate the data",
+    "p": [
+     "Digital data integration",
+     "Comprehensive case planning",
+     "Treatment visualisation",
+     "eDental Cloud case management",
+     "Structured case documentation"
+    ]
+   }
+  ],
+  "me": "Per level: concepts 1 h, demonstration 1 h, hands-on 2 h, case exercises 1.5 h, assessment and feedback 0.5 h.",
+  "batch": 12,
+  "bn": "Each participant needs scanner and workstation time.",
+  "ev": "Participants scanning and photographing at a DigiPlan session.",
+  "ce": "AAGD Certificate in Digital Documentation & Case Planning (DigiPlan)",
+  "cn": "Awarded after all three levels and the final integrated case exercise."
+ },
+ {
+  "id": "resto",
+  "h": 162,
+  "tag": "Clinical Skill Training",
+  "name": "MiCD Resto",
+  "sub": "Composite Resin Dentistry",
+  "dur": "30 hours",
+  "meta": [
+   "3 levels",
+   "30 hours total",
+   "Modules bookable separately"
+  ],
+  "quote": "Biological preservation. Adhesive dentistry. Functional restoration. Aesthetic excellence.",
+  "intro": "A step-by-step programme from routine direct composite restorations to advanced restorative techniques and aesthetic composite veneers, built on minimally invasive, adhesive and biologically respectful principles.",
+  "obj": [
+   "Choose and apply the right adhesive protocol for each cavity",
+   "Restore Class I to V cavities with correct contacts, anatomy and finish",
+   "Decide whether a damaged tooth can be restored, then build a post and core",
+   "Plan and place direct composite veneers with minimal or no preparation",
+   "Balance aesthetics with functional occlusion"
+  ],
+  "sk": [
+   "Perform Class I–V direct composite restorations",
+   "Apply appropriate adhesive protocols",
+   "Assess and restore endodontically treated teeth",
+   "Perform post, core and fiber reinforcement",
+   "Plan and perform direct composite veneers",
+   "Integrate aesthetics with functional occlusion"
+  ],
+  "cases": [
+   [
+    "Class I and II posterior restoration",
+    "Tight contact, natural anatomy and a clean margin."
+   ],
+   [
+    "Class III and IV anterior restoration",
+    "Shade matched layering and a rebuilt incisal edge."
+   ],
+   [
+    "Fiber post and composite core",
+    "A weakened tooth rebuilt for a final crown or direct finish."
+   ],
+   [
+    "Direct composite veneers",
+    "A smile change with little or no tooth preparation."
+   ]
+  ],
+  "ho": [
+   [
+    "Class I and II: matrices, contacts, occlusal anatomy",
+    "Level I · 6 h"
+   ],
+   [
+    "Class III and IV: shade selection and layering",
+    "Level I · 6 h"
+   ],
+   [
+    "Class V: isolation, contour and finishing",
+    "Level I · 6 h"
+   ],
+   [
+    "Post space, fiber post cementation and core build-up",
+    "Level II · 6 h"
+   ],
+   [
+    "Direct veneer layering, sculpting and polishing",
+    "Level III · 2 days"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Level I · Basic",
+    "d": "18 hours",
+    "t": "Basic Composite Restorations",
+    "f": "Three independent 6-hour modules",
+    "p": [
+     "Module 1: Class I & II, posterior adhesive dentistry, matrices, contacts, occlusal anatomy",
+     "Module 2: Class III & IV, shade selection, layering, incisal edge reconstruction",
+     "Module 3: Class V, cervical lesions, isolation, contour and finishing"
+    ]
+   },
+   {
+    "k": "Level II · Advanced",
+    "d": "6 hours",
+    "t": "Post, Core & Fiber Restoration",
+    "f": "Structurally compromised teeth",
+    "p": [
+     "Restorability and treatment planning",
+     "Post space preparation, apical seal",
+     "Fiber post selection and adhesive cementation",
+     "Composite core build-up",
+     "Fiber reinforcement techniques"
+    ]
+   },
+   {
+    "k": "Level III · Aesthetic",
+    "d": "2 days",
+    "t": "Smile Makeup: Composite Veneers",
+    "f": "Direct veneer smile enhancement",
+    "p": [
+     "Smile analysis and case selection",
+     "Shade and material selection",
+     "Minimal and no-preparation approaches",
+     "Layering, sculpting and surface texture",
+     "Finishing, polishing and maintenance"
+    ]
+   }
+  ],
+  "me": "Each 6-hour module: concept 1 h, demonstration 1 h, hands-on 3 h, assessment and feedback 1 h. Level III: concepts and planning on Day 1, advanced veneer exercises and case assessment on Day 2.",
+  "batch": 12,
+  "bn": "Half of every module is bench time with direct feedback.",
+  "ev": "Participants layering composite on typodonts at a MiCD Resto module.",
+  "ce": "AAGD Certificate in MiCD Resto: Composite Resin Dentistry",
+  "cn": "Separate certificates are available for Levels I, II and III."
+ },
+ {
+  "id": "bite",
+  "h": 262,
+  "tag": "Clinical Skill Training",
+  "name": "Bite Balance Therapy",
+  "sub": "TMJA Harmony Occlusion",
+  "dur": "24 hours",
+  "meta": [
+   "3 levels",
+   "2 × 6 hours + 2 full days",
+   "Certified Practitioner"
+  ],
+  "quote": "Assess. Measure. Refine. Manage.",
+  "intro": "Occlusion is more than adjusting high points. This programme teaches how Teeth, Muscles, Joints and Airway (TMJA) work together so the bite is comfortable, functional and aesthetic. Minor occlusal adjustment is taught at every level, always within a comprehensive approach.",
+  "obj": [
+   "Explain how teeth, muscles, joints and airway (TMJA) work together",
+   "Examine static and dynamic occlusion with articulating paper and shimstock",
+   "Read digital force and timing reports and match them to manual findings",
+   "Make minor occlusal adjustments only when indicated, then verify",
+   "Select and adjust the four progressive appliance types, and know when to refer"
+  ],
+  "sk": [
+   "Perform systematic manual occlusal examination",
+   "Interpret digital force and timing reports",
+   "Perform indicated minor occlusal adjustment",
+   "Select and adjust the four progressive appliance types",
+   "Monitor, document and follow up bite management",
+   "Recognise cases needing specialist referral"
+  ],
+  "cases": [
+   [
+    "Contact map in microns",
+    "Articulating paper and shimstock findings on a real bite."
+   ],
+   [
+    "Digital force and timing report",
+    "OccluSense recording read and matched to the manual exam."
+   ],
+   [
+    "Night guard",
+    "Preventive appliance fitted and adjusted."
+   ],
+   [
+    "Stabilization appliance",
+    "Bite stabilization after deprogramming, with a follow-up record."
+   ]
+  ],
+  "ho": [
+   [
+    "Articulating paper and shimstock technique",
+    "Level I"
+   ],
+   [
+    "Minor occlusal adjustment and verification",
+    "Level I"
+   ],
+   [
+    "Digital occlusal recording and force reading",
+    "Level II"
+   ],
+   [
+    "Night guard and muscle deprogramming appliance",
+    "Level III · Day 1"
+   ],
+   [
+    "Stabilization and joint repositioning appliance",
+    "Level III · Day 2"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Level I · Foundation",
+    "d": "6 hours",
+    "t": "Occlusion in Microns",
+    "f": "Manual assessment",
+    "p": [
+     "Static and dynamic occlusion",
+     "Articulating paper and shimstock",
+     "Identifying premature contacts",
+     "Minor occlusal adjustment and verification"
+    ]
+   },
+   {
+    "k": "Level II · Core",
+    "d": "6 hours",
+    "t": "Digital Occlusion",
+    "f": "Objective measurement",
+    "p": [
+     "Digital occlusal recording (e.g. OccluSense)",
+     "Force distribution and contact timing",
+     "Correlating manual and digital findings",
+     "Digitally assisted refinement"
+    ]
+   },
+   {
+    "k": "Level III · Advanced",
+    "d": "2 full days",
+    "t": "Bite Balance Appliances",
+    "f": "Therapeutic management",
+    "p": [
+     "Preventive appliances (Night Guard)",
+     "Muscle deprogramming",
+     "Bite stabilization",
+     "Joint repositioning and TMD management",
+     "Referral indications and limits"
+    ]
+   }
+  ],
+  "me": "Levels I and II: concepts 1 h, demonstration 1 h, hands-on 3 h, assessment 1 h. Level III: Day 1 TMJA assessment, preventive and deprogramming appliances; Day 2 stabilization, joint repositioning, TMD cases.",
+  "batch": 10,
+  "bn": "Participants examine and adjust each other, so groups stay small.",
+  "ev": "Participants recording and adjusting occlusion at a Bite Balance session.",
+  "ce": "Certified Bite Balance Therapy Practitioner",
+  "cn": "Requires all three levels and a final integrated case exercise. Occlusal and appliance therapy is indication-based; the certificate is not a specialist qualification."
+ },
+ {
+  "id": "smile",
+  "h": 330,
+  "fl": 1,
+  "tag": "Flagship Programme",
+  "name": "Smile Makeup",
+  "sub": "Minimally Invasive Cosmetic Dentistry",
+  "dur": "8 modules",
+  "meta": [
+   "5 stages · 8 modules",
+   "Alignment · Brightness · Contouring",
+   "Case portfolio required"
+  ],
+  "quote": "Beautiful smiles. Minimal intervention. Maximum preservation.",
+  "intro": "AAGD’s flagship aesthetic programme. Clinicians learn to manage the three dimensions of an attractive smile, and to choose the right sequence of treatments instead of defaulting to veneers or orthodontics.",
+  "obj": [
+   "Assess the face and smile and plan a sequence of treatments",
+   "Make digital smile simulations that patients can understand",
+   "Whiten safely and manage sensitivity",
+   "Place direct composite veneers and plan ultrathin indirect veneers",
+   "Choose suitable cases for limited braces or aligners",
+   "Combine alignment, brightness and contouring in one smile plan"
+  ],
+  "sk": [
+   "Perform comprehensive smile and facial assessment",
+   "Prepare digital smile simulations",
+   "Perform professional whitening",
+   "Perform direct and plan ultrathin indirect veneers",
+   "Select suitable limited orthodontic cases",
+   "Develop and justify an integrated smile plan"
+  ],
+  "cases": [
+   [
+    "Whitening result",
+    "Shade change with a sensitivity plan."
+   ],
+   [
+    "Direct composite veneer smile",
+    "Contour and proportion corrected in one visit."
+   ],
+   [
+    "Ultrathin indirect veneers",
+    "Scanned, made by the lab and bonded with minimal preparation."
+   ],
+   [
+    "Limited braces or aligner case",
+    "Alignment finished before brightness and contour."
+   ]
+  ],
+  "ho": [
+   [
+    "Facial analysis and digital smile simulation",
+    "Stage 1"
+   ],
+   [
+    "In-office whitening and sensitivity control",
+    "Stage 2"
+   ],
+   [
+    "Direct veneer layering and sculpting",
+    "Stage 3"
+   ],
+   [
+    "Scanning, lab communication and bonding of ultrathin veneers",
+    "Stage 3"
+   ],
+   [
+    "Bracket bonding, archwires, aligner attachments and staging",
+    "Stage 4"
+   ],
+   [
+    "Case planning and final presentation",
+    "Stage 5"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Stage 1 · Assess & Plan",
+    "d": "Modules 1–2",
+    "t": "Smile Makeup Design & Quick Smile Design",
+    "f": "Planning and visualisation",
+    "p": [
+     "Facial and smile analysis, proportions",
+     "Standardised smile photography",
+     "Rapid digital smile simulation",
+     "Patient communication and consent"
+    ]
+   },
+   {
+    "k": "Stage 2 · Brightness",
+    "d": "Module 3",
+    "t": "Smile Makeup Whitening",
+    "f": "Colour management",
+    "p": [
+     "Shade assessment and discolouration types",
+     "In-office and supervised home whitening",
+     "Sensitivity management",
+     "Whitening before composite or veneers"
+    ]
+   },
+   {
+    "k": "Stage 3 · Contouring",
+    "d": "Modules 4–5",
+    "t": "Direct Composite & Ultrathin Indirect Veneers",
+    "f": "Conservative cosmetic restoration",
+    "p": [
+     "Direct veneer layering and sculpting",
+     "Minimal and no-preparation case selection",
+     "Scanning, laboratory communication, bonding",
+     "Finishing, occlusion and maintenance"
+    ]
+   },
+   {
+    "k": "Stage 4 · Alignment",
+    "d": "Modules 6–7",
+    "t": "Smile Makeup Braces & Aligners",
+    "f": "Conservative orthodontic enhancement",
+    "p": [
+     "Case selection for limited treatment",
+     "Bracket bonding and archwire basics",
+     "Aligner setups, attachments and staging",
+     "Retention and monitoring"
+    ]
+   },
+   {
+    "k": "Stage 5 · Integrate",
+    "d": "Module 8",
+    "t": "Comprehensive Smile Makeup Clinical Practice",
+    "f": "Complete smile transformation",
+    "p": [
+     "Treatment sequencing",
+     "Combining alignment, brightness and contouring",
+     "Outcome evaluation and documentation",
+     "Final case presentation"
+    ]
+   }
+  ],
+  "me": "Lectures, live demonstrations, hands-on exercises, digital planning and case presentations. Assessment: knowledge test, practical assessments, digital design exercise, case portfolio and final presentation.",
+  "batch": 10,
+  "bn": "Case portfolio review needs time with faculty for each participant.",
+  "ev": "Participants at a Smile Makeup hands-on module.",
+  "ce": "Smile Makeup Certified Dentist",
+  "cn": "Requires all eight modules, practical competencies, submitted clinical cases and a final competency assessment."
+ },
+ {
+  "id": "biofirst",
+  "h": 22,
+  "fl": 1,
+  "tag": "Flagship Programme",
+  "name": "BIOFIRST™",
+  "sub": "Single Tooth Implantology",
+  "dur": "3 modules",
+  "meta": [
+   "3 progressive modules",
+   "Live surgical demonstration",
+   "Supervised clinical execution"
+  ],
+  "quote": "Biology before hardware. Preserve before replacing.",
+  "intro": "A practice-oriented programme for general dentists replacing a single missing tooth through a biology-first, tissue-preserving and minimally invasive approach, with restorative planning taught alongside surgery.",
+  "obj": [
+   "Assess a single-tooth case biologically: medical, periodontal and CBCT",
+   "Extract atraumatically and preserve the ridge",
+   "Select short or narrow implants and place them with controlled, slow-speed drilling",
+   "Manage the restorative phase from impression to crown",
+   "Recognise when a case needs augmentation or referral"
+  ],
+  "sk": [
+   "Plan and select cases using biological assessment",
+   "Interpret CBCT for single-tooth cases",
+   "Perform atraumatic extraction and ridge preservation",
+   "Place implants in appropriately selected cases",
+   "Manage the restorative phase",
+   "Recognise cases requiring augmentation or referral"
+  ],
+  "cases": [
+   [
+    "Posterior single implant crown",
+    "Planned from CBCT, placed and restored."
+   ],
+   [
+    "Ridge preservation",
+    "Atraumatic extraction with graft and membrane in place."
+   ],
+   [
+    "Anterior implant",
+    "Emergence profile and soft tissue shaped with a provisional."
+   ],
+   [
+    "CBCT case plan",
+    "Three-dimensional position chosen before surgery."
+   ]
+  ],
+  "ho": [
+   [
+    "CBCT reading and case selection",
+    "Module 1"
+   ],
+   [
+    "Controlled osteotomy and slow-speed drilling",
+    "Module 1"
+   ],
+   [
+    "Atraumatic extraction and socket assessment",
+    "Module 2"
+   ],
+   [
+    "Graft and membrane handling",
+    "Module 2"
+   ],
+   [
+    "Provisionalisation and emergence profile",
+    "Module 3"
+   ],
+   [
+    "Live surgery observation, then supervised placement",
+    "All modules"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Module 1 · Clinical Application",
+    "d": "Posterior",
+    "t": "Posterior Single Tooth Implantology",
+    "f": "Biological assessment to restoration",
+    "p": [
+     "Medical, periodontal and CBCT assessment",
+     "Controlled osteotomy and slow-speed drilling",
+     "Short and narrow implant selection",
+     "Impression, abutment and crown workflow"
+    ]
+   },
+   {
+    "k": "Module 2 · Tissue Preservation",
+    "d": "Ridge",
+    "t": "Ridge Preservation Techniques",
+    "f": "Atraumatic extraction and socket management",
+    "p": [
+     "Socket wall assessment",
+     "Atraumatic extraction techniques",
+     "Graft and membrane handling",
+     "Planning timing of implant placement"
+    ]
+   },
+   {
+    "k": "Module 3 · Advanced",
+    "d": "Anterior",
+    "t": "Anterior Single Tooth Implantology",
+    "f": "Aesthetic and soft tissue preservation",
+    "p": [
+     "Facial bone, biotype and smile line",
+     "Three-dimensional positioning",
+     "Immediate versus delayed protocols",
+     "Provisionalisation and emergence profile"
+    ]
+   }
+  ],
+  "me": "Understand (clinical principles), practise (hands-on simulation), observe (live surgery), perform (competency-based supervised treatment). Portfolio of posterior, ridge preservation and anterior cases.",
+  "batch": 8,
+  "bn": "Supervised surgery needs a low participant to faculty ratio.",
+  "ev": "Participants watching a live surgical demonstration at BIOFIRST.",
+  "ce": "BIOFIRST Certified Single Tooth Implant Practitioner",
+  "cn": "Recognises competence within the participant’s scope, not specialist status or competence in complex implant surgery. The portfolio separates observed, assisted and independent cases."
+ },
+ {
+  "id": "rehab",
+  "h": 40,
+  "fl": 1,
+  "tag": "Flagship Programme",
+  "name": "MiCD Rehab",
+  "sub": "Adhesive Oral Rehabilitation",
+  "dur": "3 days",
+  "meta": [
+   "3-day modular programme",
+   "One live case throughout",
+   "Full Mouth Rehabilitation"
+  ],
+  "quote": "Rehabilitate function. Preserve biology. Restore the smile.",
+  "intro": "A start-to-finish programme in adhesive full mouth rehabilitation that follows the real clinical sequence and covers both same-VOD and changed-VOD cases. Every rehabilitation starts with diagnosis and planning, not tooth preparation.",
+  "obj": [
+   "Document, diagnose and stage a full mouth rehabilitation case",
+   "Decide between same-VOD and changed-VOD and justify the choice",
+   "Take jaw relationship records and transfer them to an articulator",
+   "Design the case digitally from scan to wax-up",
+   "Make and test provisionals, then refine the bite and deliver the final restorations"
+  ],
+  "sk": [
+   "Document, diagnose and stage an FMR case",
+   "Decide and justify the VOD strategy",
+   "Record and transfer jaw relationships",
+   "Produce a digital restorative plan",
+   "Fabricate and evaluate provisionals",
+   "Verify, document and maintain the result"
+  ],
+  "cases": [
+   [
+    "Documented and staged wear case",
+    "Photos, scans and a four-stage plan for one patient."
+   ],
+   [
+    "Face-bow and digital wax-up",
+    "Jaw relationship transferred and the design approved."
+   ],
+   [
+    "Provisional rehabilitation",
+    "Direct or 3D-printed temporaries tested in the mouth."
+   ],
+   [
+    "Final adhesive rehabilitation",
+    "Bite refined with Bite Balance and Force Finishing."
+   ]
+  ],
+  "ho": [
+   [
+    "Case documentation, diagnosis and staging",
+    "Day 1 · 60% hands-on"
+   ],
+   [
+    "Deprogramming, jaw records and face-bow mounting",
+    "Day 2 · 70% hands-on"
+   ],
+   [
+    "Digital scan, virtual articulation and wax-up",
+    "Day 2 · 70% hands-on"
+   ],
+   [
+    "Direct and 3D-printed temporaries",
+    "Day 3 · 80% hands-on"
+   ],
+   [
+    "Bite Balance, Digital Occlusion and Force Finishing",
+    "Day 3 · 80% hands-on"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Day 1 · Assess & Plan",
+    "d": "Module 1",
+    "t": "FMR Assessment, Diagnosis & Treatment Planning",
+    "f": "Understand the patient before changing the bite",
+    "p": [
+     "Comprehensive case documentation",
+     "Diagnosis, tooth wear and risk assessment",
+     "Four-stage FMR staging framework",
+     "Same-VOD versus changed-VOD strategy"
+    ]
+   },
+   {
+    "k": "Day 2 · Record & Design",
+    "d": "Module 2",
+    "t": "Occlusal Records, Deprogramming & Digital Planning",
+    "f": "Establish a reliable reference",
+    "p": [
+     "Deprogramming and jaw relationship records",
+     "Face-bow and articulator mounting",
+     "Digital scan, virtual articulation, wax-up",
+     "Adhesive rehabilitation design"
+    ]
+   },
+   {
+    "k": "Day 3 · Rehabilitate & Finish",
+    "d": "Module 3",
+    "t": "Temporary Rehabilitation, Bite Balance & Final Restoration",
+    "f": "Test the plan. Refine the bite. Deliver.",
+    "p": [
+     "Direct and 3D-printed temporaries",
+     "Bite Balance and Digital Occlusion",
+     "Force Finishing",
+     "Definitive adhesive workflow and maintenance"
+    ]
+   }
+  ],
+  "me": "The hands-on share rises through the course: Day 1 60%, Day 2 70%, Day 3 80%. One faculty case is carried from documentation to finishing.",
+  "batch": 8,
+  "bn": "One live case is shared by the whole batch.",
+  "ev": "Participants working through the live FMR case at MiCD Rehab.",
+  "ce": "MiCD Rehab Certified Dentist",
+  "cn": "Requires all three modules, practical assessments, an FMR case plan and a final case presentation using the Health, Function, Esthetics and Patient Satisfaction outcome approach."
+ },
+ {
+  "id": "braces",
+  "h": 295,
+  "tag": "Clinical Skill Training",
+  "name": "BracesAlign",
+  "sub": "Minimally Invasive Cosmetic Teeth Alignment",
+  "dur": "12 modules",
+  "meta": [
+   "12 theory modules · 7 hands-on sessions",
+   "Two years of TeleGuidance",
+   "Dates and fee to be announced"
+  ],
+  "quote": "Align first. Then restore only what is needed.",
+  "intro": "Alignment is the key to minimally invasive cosmetic dentistry. When the front teeth sit in the right position, bonding, veneers and crowns need less preparation or none at all. BracesAlign uses selective tooth movement with fixed braces or clear aligners for simple to moderate anterior cases without extractions, backed by structured hands-on training and two years of TeleGuidance support.",
+  "obj": [
+   "Explain selective tooth movement and the scope, ethics and limits of BracesAlign",
+   "Take standard clinical photographs and analyse the smile with scans and radiographs",
+   "Design a quick, photo-based smile plan and set goals with the patient",
+   "Classify cases as simple, moderate or refer, including growth and skeletal screening",
+   "Choose fixed braces, clear aligners or a combination for each case",
+   "Plan space without extractions using arch form, controlled expansion and conservative IPR",
+   "Plan the six BracesAlign corrections and anticipate common pitfalls",
+   "Finish cases, deliver retention and hand over teeth for further treatment",
+   "Obtain consent, keep records, manage complications and work with TeleGuidance"
+  ],
+  "sk": [
+   "Choose suitable cases with clear criteria, and refer cases outside general practice range",
+   "Take standard clinical photographs for diagnosis, communication and TeleGuidance",
+   "Design a quick, photo-based plan with the patient",
+   "Choose fixed braces, clear aligners or a combination",
+   "Plan space without extractions",
+   "Treat simple to moderate anterior cases with fixed braces or clear aligners",
+   "Apply the six BracesAlign corrections",
+   "Finish cases, deliver retention and prevent relapse",
+   "Hand over well-positioned teeth for whitening, bonding or veneers",
+   "Use checklists and TeleGuidance through your first cases"
+  ],
+  "cases": [
+   [
+    "Anterior alignment",
+    "Crowded or irregular front teeth levelled before whitening, bonding or veneers."
+   ],
+   [
+    "Space closure",
+    "A diastema or small gap closed by moving teeth, with no added restorative material."
+   ],
+   [
+    "Space distribution",
+    "Space shared evenly around small lateral incisors so restorations need less preparation."
+   ],
+   [
+    "Rotation correction",
+    "Twisted incisors, canines or premolars derotated to correct axis and contacts."
+   ],
+   [
+    "Space creation",
+    "Room made for a blocked-out tooth through arch form and conservative IPR."
+   ],
+   [
+    "Smile line correction",
+    "Incisal edges and tooth heights levelled to follow the curve of the lower lip."
+   ]
+  ],
+  "ho": [
+   [
+    "H1 Smile photography practice: full photo set on a partner",
+    "After Module 2"
+   ],
+   [
+    "H2 Quick Smile Design practice: design from your own photographs",
+    "After Module 4"
+   ],
+   [
+    "H3 Case planning workshop: classify sample cases and choose the appliance",
+    "After Modules 5 and 6"
+   ],
+   [
+    "H4 Space analysis and conservative IPR: measure space on models",
+    "After Module 7"
+   ],
+   [
+    "H5 Fixed braces on models: bond brackets, align, derotate, close spaces",
+    "After Module 9"
+   ],
+   [
+    "H6 Clear aligners: scanning, planning and attachments",
+    "After Module 10"
+   ],
+   [
+    "H7 Finishing and retention: retainer delivery and checks",
+    "After Module 11"
+   ]
+  ],
+  "lv": [
+   {
+    "k": "Phase 1 · Learn",
+    "d": "12 modules",
+    "t": "Theory Modules",
+    "f": "From foundations to completion",
+    "p": [
+     "Modules 1 to 4: BracesAlign in practice, photography, smile analysis, Quick Smile Design",
+     "Modules 5 to 8: case selection and referral, choosing the appliance, planning without extractions, the six corrections",
+     "Modules 9 and 10: fixed braces and clear aligners",
+     "Modules 11 and 12: finishing and retention, consent and documentation"
+    ]
+   },
+   {
+    "k": "Phase 2 · Practise",
+    "d": "7 sessions",
+    "t": "Hands-on Sessions H1 to H7",
+    "f": "Models and partners before patients",
+    "p": [
+     "Each session follows the theory module it supports",
+     "Small groups with close supervision",
+     "Feedback from experienced clinicians at each step",
+     "Checklists to take back to the clinic"
+    ]
+   },
+   {
+    "k": "Phase 3 · Treat",
+    "d": "2 years",
+    "t": "Treat with TeleGuidance",
+    "f": "Your own cases with expert guidance",
+    "p": [
+     "Case submission and plan review before treatment",
+     "Progress reviews during braces and aligners",
+     "Finishing review and retention plan",
+     "Referral advice at any stage"
+    ]
+   }
+  ],
+  "me": "Theory modules with case examples and a short knowledge check. Hands-on sessions in small groups with demonstration, supervision and feedback. Two years of online TeleGuidance. The treating dentist remains responsible for diagnosis, consent and treatment decisions.",
+  "batch": "TBA",
+  "bn": "Group size, dates, venue and fee will be announced with the course schedule.",
+  "ev": "Participants at a BracesAlign hands-on session.",
+  "ce": "BracesAlign certificate (title to be confirmed by AAGD)",
+  "cn": "Requires the twelve theory modules, the seven hands-on sessions, practical competency assessments, case documentation and a case presentation. It is not a specialist qualification and does not extend a clinician’s professional scope of practice."
+ }
+]

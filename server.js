@@ -56,8 +56,8 @@ function str(v, label, max, { req = false } = {}) {
   if (v.length > max) throw bad(label + ' is too long (max ' + max + ' characters)');
   return v;
 }
-function url(v, label, { web = false } = {}) {
-  v = str(v, label, 500);
+function url(v, label, { web = false, req = false } = {}) {
+  v = str(v, label, 500, { req });
   if (!v) return '';
   const ok = web ? /^https?:\/\/[^\s]+$/i.test(v) : /^(https?:\/\/[^\s]+|[A-Za-z0-9_\-./ %()]+|#[\w-]*)$/i.test(v) && !/^\s*(javascript|data|vbscript):/i.test(v);
   if (!ok) throw bad(label + ' must be a valid link' + (web ? ' starting with http(s)://' : ''));
@@ -67,6 +67,16 @@ const int = (v, label, min, max) => { const n = Number(v === '' || v == null ? 0
 const flag = v => (v === true || v === 1 || v === '1' || v === 'true' || v === 'on') ? 1 : 0;
 const oneOf = (v, label, list) => { if (!list.includes(v)) throw bad(label + ' must be one of: ' + list.join(', ')); return v; };
 const date = (v, label, { req = false } = {}) => { v = str(v, label, 10, { req }); if (v && !isDate(v)) throw bad(label + ' must be a date (YYYY-MM-DD)'); return v; };
+
+const list = (v, label, max, n) => { if (!Array.isArray(v)) throw bad(label + ' must be a list'); if (v.length > n) throw bad('Too many entries in ' + label);
+  return JSON.stringify(v.map(x => str(x, label, max, { req: true }))); };
+const pairs = (v, label, m1, m2, n) => { if (!Array.isArray(v)) throw bad(label + ' must be a list'); if (v.length > n) throw bad('Too many entries in ' + label);
+  return JSON.stringify(v.map(r => [str(r[0], label, m1, { req: true }), str(r[1], label, m2)])); };
+
+const imageList = (v, label, n) => { if (!Array.isArray(v)) throw bad(label + ' must be a list'); if (v.length > n) throw bad('Too many entries in ' + label);
+  return JSON.stringify(v.map(x => url(x, 'Image link', { req: true }))); };
+const materialList = (v, n) => { if (!Array.isArray(v)) throw bad('Materials must be a list'); if (v.length > n) throw bad('Too many materials');
+  return JSON.stringify(v.map(r => [str(r[0], 'Material title', 200, { req: true }), str(r[1], 'File type', 30) || 'File', url(r[2], 'Material link', { req: true })])); };
 
 /* Per-resource field rules. Each returns a cleaned column value. */
 const RES = {
@@ -79,8 +89,13 @@ const RES = {
       subtitle: v => str(v, 'Subtitle', 300),
       overview: v => str(v, 'Overview', 4000),
       heading: v => str(v, 'Curriculum heading', 200),
+      quote: v => str(v, 'Quote', 300),
       items: v => { if (!Array.isArray(v)) throw bad('Curriculum items must be a list'); if (v.length > 40) throw bad('Too many curriculum items');
-        return JSON.stringify(v.map(r => [str(r[0], 'Item title', 300, { req: true }), str(r[1], 'Item description', 1000)])); },
+        return JSON.stringify(v.map(r => [str(r[0], 'Module name', 300, { req: true }), str(r[1], 'Module description', 1000), str(r[2], 'Module hours line', 300), str(r[3], 'Module topics', 2500)])); },
+      flyers: v => imageList(v, 'Flyers & images', 12), materials: v => materialList(v, 20),
+      objectives: v => list(v, 'Learning objectives', 500, 30), skills: v => list(v, 'Skills', 500, 30),
+      handson: v => pairs(v, 'Hands-on skills', 300, 100, 30), cases: v => pairs(v, 'Case work', 300, 500, 30),
+      method: v => str(v, 'Training method', 2000), batch_note: v => str(v, 'Batch note', 1000), certificate_note: v => str(v, 'Certificate note', 1000),
       modules: v => { if (!Array.isArray(v)) throw bad('Modules must be a list'); if (v.length > 40) throw bad('Too many modules');
         return JSON.stringify(v.map(m => str(m, 'Module', 300, { req: true }))); },
       image: v => url(v, 'Image'),
@@ -140,6 +155,9 @@ function programView(r, { admin = false } = {}) {
   const base = {
     id: r.id, slug: r.slug, kind: r.kind, title: r.title, subtitle: r.subtitle, overview: r.overview, heading: r.heading,
     items: json(r.items), modules: json(r.modules), image: r.image,
+    flyers: json(r.flyers), materials: json(r.materials), start: r.intake_start, end: r.intake_end,
+    quote: r.quote, objectives: json(r.objectives), skills: json(r.skills), handson: json(r.handson), cases: json(r.cases), method: r.method,
+    batch_note: r.batch_note, certificate_note: r.certificate_note,
     status: st, capacity: r.capacity, enrolled: c.active, seatsLeft, full,
     enrollOpen: !!r.enrollment_open && st !== 'past',
     details: {
@@ -459,6 +477,23 @@ admin.post('/upload', upload.single('image'), (req, res) => {
   const head = fs.readFileSync(req.file.path).subarray(0, 12);
   if (!SIG[ext](head)) { fs.unlinkSync(req.file.path); throw bad('That file is not a valid image'); }
   res.status(201).json({ url: 'uploads/' + req.file.filename });
+});
+/* document upload for "Downloads & materials" */
+const FILE_DIR = path.join(UPLOADS, 'files');
+fs.mkdirSync(FILE_DIR, { recursive: true });
+const DOC_EXT = { '.pdf': 'pdf', '.doc': 'ole', '.ppt': 'ole', '.xls': 'ole', '.docx': 'zip', '.pptx': 'zip', '.xlsx': 'zip' };
+const docUpload = multer({
+  storage: multer.diskStorage({ destination: FILE_DIR, filename: (req, f, cb) => cb(null, crypto.randomBytes(10).toString('hex') + path.extname(f.originalname).toLowerCase()) }),
+  limits: { fileSize: 15 * 1024 * 1024, files: 1 },
+  fileFilter: (req, f, cb) => DOC_EXT[path.extname(f.originalname).toLowerCase()] ? cb(null, true) : cb(bad('Allowed files: PDF, Word, PowerPoint or Excel'))
+});
+const DOC_SIG = { pdf: b => b.slice(0, 4).toString() === '%PDF', zip: b => b[0] === 0x50 && b[1] === 0x4b, ole: b => b.slice(0, 4).toString('hex') === 'd0cf11e0' };
+admin.post('/upload-file', docUpload.single('file'), (req, res) => {
+  if (!req.file) throw bad('Choose a file to upload');
+  const kind = DOC_EXT[path.extname(req.file.filename).toLowerCase()];
+  if (!DOC_SIG[kind](fs.readFileSync(req.file.path).subarray(0, 8))) { fs.unlinkSync(req.file.path); throw bad('That file does not look like a valid document'); }
+  const ext = path.extname(req.file.filename).slice(1).toUpperCase();
+  res.status(201).json({ url: 'uploads/files/' + req.file.filename, type: ext, name: req.file.originalname.replace(/\.[^.]+$/, '').slice(0, 120) });
 });
 app.use('/api/admin', admin);
 app.use('/api', (req, res, next) => next(bad('Not found', 404)));
