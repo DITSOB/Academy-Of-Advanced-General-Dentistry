@@ -18,7 +18,7 @@ function enrollButton(o){
 }
 function buildEnrollDialog(){
   const d=document.createElement("dialog");d.className="enroll-dialog";d.setAttribute("aria-labelledby","en-title");
-  d.innerHTML=`<button type="button" class="enroll-close" aria-label="Close enrollment form">&times;</button>
+  d.innerHTML=`<button type="button" class="enroll-close" aria-label="Close enrollment form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <div class="enroll-form-wrap">
     <span class="eyebrow">Enrollment</span><h2 id="en-title"></h2><p class="enroll-sub" id="en-sub"></p>
     <form id="en-form" novalidate>
@@ -254,9 +254,10 @@ if(evList||homeEv){
     el.querySelector(".event-type").textContent=e.kind==="program"?e.type:(e.type==="Class"?"Class":"Project / initiative");
     el.querySelector("h3").textContent=e.title;
     el.querySelector(".when").textContent=e.when||(e.start===(e.end||e.start)?fmt.format(e.s):fmt.format(e.s)+" – "+fmt.format(e.en));
-    const meta=[e.time,e.place].filter(Boolean).join(" · "),ml=el.querySelector(".meta");
-    if(meta)ml.querySelector("span").textContent=meta;else ml.remove();
-    const d=el.querySelector(".event-desc");if(e.description)d.textContent=e.description;else d.remove();
+    const meta=e.kind==="program"?(e.meta||""):[e.time,e.place].filter(Boolean).join(" · "),ml=el.querySelector(".meta");
+    ml.querySelector("span").textContent=meta||"\u00a0";if(!meta)ml.classList.add("is-empty");else ml.querySelector("span").title=meta;
+    const d=el.querySelector(".event-desc");d.textContent=e.description||"";if(e.description)d.title=e.description;
+    el.querySelector("h3").title=e.title;
     const eb=el.querySelector(".event-body");
     if(e.capacity>0&&e.status!=="past"){const sp=document.createElement("p");sp.className="event-seats";sp.textContent=e.full?(e.kind==="program"?"Batch full":"Class full")+" · waitlist open":e.seatsLeft+" of "+e.capacity+" seats left";eb.append(sp)}
     const act=document.createElement("div");act.className="event-actions";
