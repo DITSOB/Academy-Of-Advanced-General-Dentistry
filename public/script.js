@@ -410,9 +410,16 @@ themeBtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";document.
   try{localStorage.setItem("aagd-theme",t)}catch(_){}syncTheme()});
 
 /* ---------- Join accordion, sticky header shadow ---------- */
-document.querySelectorAll(".join-item-toggle").forEach(b=>b.addEventListener("click",()=>{
-  const ex=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!ex));
-  $(b.getAttribute("aria-controls")).setAttribute("aria-hidden",String(ex))}));
+const joinToggles=document.querySelectorAll(".join-item-toggle");
+const setJoinItem=(btn,open)=>{
+  btn.setAttribute("aria-expanded",String(open));
+  $(btn.getAttribute("aria-controls")).setAttribute("aria-hidden",String(!open));
+};
+joinToggles.forEach(b=>b.addEventListener("click",()=>{
+  const open=b.getAttribute("aria-expanded")!=="true";
+  joinToggles.forEach(other=>setJoinItem(other,false)); /* close all first */
+  setJoinItem(b,open); /* then open the clicked one (or leave it closed) */
+}));
 const hdr=$("site-header");let tick=false;
 const upd=()=>{tick=false;hdr.style.setProperty("--hp",Math.min(1,Math.max(0,scrollY/160)).toFixed(3));hdr.classList.toggle("scrolled",scrollY>12)};
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
@@ -434,4 +441,9 @@ reduce.addEventListener("change",check);
 
 syncTheme();icons();refreshReveal();
 setTimeout(()=>{icons();refreshReveal()},300);
-boot();
+/* Load the content first, THEN jump to the #section in the address (e.g. #learning-station).
+   Jumping earlier lands in the wrong place because the cards are not on the page yet. */
+boot().then(()=>{
+  const target=location.hash&&document.getElementById(location.hash.slice(1));
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:"instant",block:"start"}));
+});
